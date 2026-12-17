@@ -287,7 +287,7 @@ void DisplayWelcomeMessage()
     Console.WriteLine();
 }
 
-int? GetValidNumber(string input)
+int GetValidNumber(string input)
 {
     bool hasInput = !string.IsNullOrWhiteSpace(input);
     while (!hasInput)
@@ -321,7 +321,7 @@ string? GetValidInput (string input)
     return userinput.Trim();
 }
 
-int? GetValidPriority(string input)
+int GetValidPriority(string input)
 {
     bool hasInput = !string.IsNullOrWhiteSpace(input);
     while (!hasInput)
