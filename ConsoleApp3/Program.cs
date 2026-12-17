@@ -50,22 +50,6 @@ foreach (Incident incident in manager.GetAllIncidents())
 Console.WriteLine($"Total Incidents: {manager.GetTotalIncidents()}");
  
 string optionInput = string.Empty;
-try
-{
-    Incident newTestIncident = new Incident(
-        "INC-1005",
-        "Login failure",
-        99,
-        10,
-        24
-    );
-
-    manager.AddIncident(newTestIncident);
-}
-catch (ArgumentOutOfRangeException ex)
-{
-    Console.WriteLine($"Unable to create incident: {ex.Message}");
-}
 
 while (true)
 {
@@ -212,6 +196,7 @@ while (true)
         Console.WriteLine("What is the incident number to Update the Hours for?");
         string? incidentToAdjust = Console.ReadLine()?.Trim().ToUpperInvariant();
         Incident? foundIncident = manager.FindIncident(incidentToAdjust);
+        Console.WriteLine($"Current hours: {foundIncident.HoursOpen}");
         Console.WriteLine("how many hours would you like to add?");
         if (foundIncident != null)
         {
@@ -222,6 +207,8 @@ while (true)
             {
                 foundIncident.AddHours(validNewHours);
                 Console.WriteLine("Incident hours successfully updated.");
+                Console.WriteLine($"Updated hours: {foundIncident.HoursOpen}");
+                Console.WriteLine($"Status: {foundIncident.GetIncidentStatus()}");
             }
             catch (ArgumentOutOfRangeException ex)
             {
@@ -287,7 +274,7 @@ void DisplayWelcomeMessage()
     Console.WriteLine();
 }
 
-int GetValidNumber(string input)
+int GetValidNumber(string? input)
 {
     bool hasInput = !string.IsNullOrWhiteSpace(input);
     while (!hasInput)
@@ -310,7 +297,7 @@ int GetValidNumber(string input)
 
     return number;
 }
-string? GetValidInput (string input)
+string GetValidInput (string? input)
 {
     string? userinput = input;
     while (string.IsNullOrWhiteSpace(userinput))
@@ -321,7 +308,7 @@ string? GetValidInput (string input)
     return userinput.Trim();
 }
 
-int GetValidPriority(string input)
+int GetValidPriority(string? input)
 {
     bool hasInput = !string.IsNullOrWhiteSpace(input);
     while (!hasInput)
