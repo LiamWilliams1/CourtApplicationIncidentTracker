@@ -39,20 +39,6 @@ manager.AddIncident(new Incident(
     8
 ));
 
-Incident testIncident = new Incident(
-    "INC-2001",
-    "Database connection failure",
-    1,
-    12,
-    8
-);
-
-Console.WriteLine(manager.AddIncident(testIncident));
-Console.WriteLine(manager.AddIncident(testIncident));
-Console.WriteLine(manager.GetTotalIncidents());
-Console.WriteLine(manager.GetTotalOverdueIncidents());
-Console.WriteLine(manager.RemoveIncident("INC-2001"));
-Console.WriteLine(manager.GetTotalIncidents());
 
 DisplayWelcomeMessage();
 
@@ -130,15 +116,20 @@ while (true)
         try
         {
             Incident newIncident = new Incident(
-            newIncidentNumber,
-            validIncidentDesc,
-            validPriority,
-            validHoursOpen,
-            validResolutionTarget
-            );
+                validIncidentNumber,
+                validIncidentDesc,
+                validPriority,
+                validHoursOpen,
+                validResolutionTarget);
 
-            manager.AddIncident(newIncident);
-            Console.WriteLine("Incident successfully added.");
+            if (manager.AddIncident(newIncident))
+            {
+                Console.WriteLine("Incident successfully added.");
+            }
+            else
+            {
+                Console.WriteLine("Incident number already exists.");
+            }
         }
         catch (ArgumentOutOfRangeException ex)
         {
@@ -165,43 +156,14 @@ while (true)
             Console.WriteLine("Incident not found.");
         }
 
-    }/*{
-        Console.WriteLine("What is the incident number to remove?");
-
-        string? incidentToRemove = Console.ReadLine()?.Trim().ToUpperInvariant();
-
-        Incident? foundIncident = FindIncident(incidentslist, incidentToRemove);
-
-        if (foundIncident != null)
-        {
-            incidentslist.Remove(foundIncident);
-            Console.WriteLine("Incident successfully removed.");
-        }
-        else
-        {
-            Console.WriteLine("Incident not found.");
-        }
-    }*/
+    }
 
     else if (optionInput == "4")
     {
         Console.WriteLine("What incident number would you like to search for?");
         string? incidentToFind = Console.ReadLine()?.Trim().ToUpperInvariant();
-        manager.FindIncident(incidentToFind)?.DisplayIncidentDetails();
-        if (incidentToFind != null)
-        {
-            Console.WriteLine("Incident successfully found.");
-            manager.FindIncident(incidentToFind)?.DisplayIncidentDetails();
-        }
-        else
-        {
-            Console.WriteLine("Incident not found.");
-        }
-    }
-    /*{
-        Console.WriteLine("What incident number would you like to search for?");
-        string? incidentToFind = Console.ReadLine()?.Trim().ToUpperInvariant();
-        Incident? foundIncident = FindIncident(incidentslist, incidentToFind);
+        Incident? foundIncident = manager.FindIncident(incidentToFind);
+
         if (foundIncident != null)
         {
             Console.WriteLine("Incident successfully found.");
@@ -211,7 +173,7 @@ while (true)
         {
             Console.WriteLine("Incident not found.");
         }
-    }*/
+    }
 
 
     else if (optionInput == "5")
@@ -300,7 +262,7 @@ while (true)
     }
     else
     {
-        Console.WriteLine("Invalid option. Please select 1 to 8.");
+        Console.WriteLine("Invalid option. Please select 1 to 9.");
     }
 
 }
@@ -325,7 +287,7 @@ void DisplayWelcomeMessage()
     Console.WriteLine();
 }
 
-int GetValidNumber(string input)
+int? GetValidNumber(string input)
 {
     bool hasInput = !string.IsNullOrWhiteSpace(input);
     while (!hasInput)
@@ -348,66 +310,7 @@ int GetValidNumber(string input)
 
     return number;
 }
-
-
-
-int GetTotalIncidents(List<Incident> incidents)
-{
-    return incidents.Count;
-}
-
-int GetTotalDueNowIncidents(List<Incident> incidents)
-{
-    int totalDueNow = 0;
-    foreach (Incident incident in incidents)
-    {
-        if (incident.GetIncidentStatus() == "Due Now")
-        {
-            totalDueNow++;
-        }
-    }
-    return totalDueNow;
-}
-
-int GetTotalWithinTargetIncidents(List<Incident> incidents)
-{
-    int totalWithinTarget = 0;
-    foreach (Incident incident in incidents)
-    {
-        if (incident.GetIncidentStatus() == "Within Target")
-        {
-            totalWithinTarget++;
-        }
-    }
-    return totalWithinTarget;
-}
-
-bool IncidentExists(List<Incident> incidents, string incidentNumber)
-{
-    foreach (Incident incident in incidents)
-    {
-        if (incident.IncidentNumber == incidentNumber)
-        {
-            return true;
-        }
-    }
-    return false;
-}
-
-Incident? FindIncident(List<Incident> incidents, string? incidentNumber)
-{
-    foreach (Incident incident in incidents)
-    {
-        if (incident.IncidentNumber == incidentNumber)
-        {
-            return incident;
-        }
-    }
-
-    return null;
-}
-
-string GetValidInput (string input)
+string? GetValidInput (string input)
 {
     string? userinput = input;
     while (string.IsNullOrWhiteSpace(userinput))
@@ -418,7 +321,7 @@ string GetValidInput (string input)
     return userinput.Trim();
 }
 
-int GetValidPriority(string input)
+int? GetValidPriority(string input)
 {
     bool hasInput = !string.IsNullOrWhiteSpace(input);
     while (!hasInput)
@@ -442,46 +345,3 @@ int GetValidPriority(string input)
     return number;
 }
 
-void TestIncidentValidation(Incident incident) 
-{
-    try
-    {
-        incident.ChangePriority(99);
-    }
-    catch (ArgumentOutOfRangeException ex)
-    {
-        Console.WriteLine($"Unable to update prority: {ex.Message}");
-    }
-
-    try
-    {
-        incident.AddHours(-5);
-    }
-    catch (ArgumentOutOfRangeException ex)
-    {
-        Console.WriteLine($"Unable to update hours: {ex.Message}");
-    }
-
-    try
-    {
-        incident.UpdateDescription("");
-    }
-    catch (ArgumentException ex)
-    {
-        Console.WriteLine($"Unable to update description: {ex.Message}");
-    }
-
-    try
-    {
-        incident.ChangeResolutionTarget(-10);
-    }
-    catch (ArgumentOutOfRangeException ex)
-    {
-        Console.WriteLine($"Unable to update resolution target: {ex.Message}");
-    }
-
-    incident.DisplayIncidentDetails();
-
-
-
-}
