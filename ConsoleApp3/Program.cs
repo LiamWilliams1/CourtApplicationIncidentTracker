@@ -39,7 +39,46 @@ manager.AddIncident(new Incident(
     8
 ));
 
+ApplicationIncident applicationIncident =
+    new ApplicationIncident(
+        "INC-3001",
+        "Unable to authenticate user",
+        1,
+        12,
+        8,
+        "ICMS",
+        "2.5"
+    );
 
+Console.WriteLine(applicationIncident.IncidentNumber);
+Console.WriteLine(applicationIncident.ApplicationName);
+Console.WriteLine(applicationIncident.ApplicationVersion);
+Console.WriteLine(applicationIncident.Priority);
+Console.WriteLine(applicationIncident.GetIncidentStatus());
+Console.WriteLine(applicationIncident.IsIncidentOverdue());
+
+IntegrationIncident integrationIncident =
+    new IntegrationIncident(
+        "INC-3002",
+        "Suspension update failed",
+        2,
+        5,
+        24,
+        "ICMS",
+        "TRELIS",
+        "TPQ"
+    );
+
+
+Console.WriteLine(integrationIncident.IncidentNumber);
+Console.WriteLine(integrationIncident.TargetSystem);
+Console.WriteLine(integrationIncident.MessageType);
+Console.WriteLine(integrationIncident.Priority);
+Console.WriteLine(integrationIncident.GetIncidentStatus());
+Console.WriteLine(integrationIncident.IsIncidentOverdue());
+
+manager.AddIncident(applicationIncident);
+manager.AddIncident(integrationIncident);
 DisplayWelcomeMessage();
 
 foreach (Incident incident in manager.GetAllIncidents())
