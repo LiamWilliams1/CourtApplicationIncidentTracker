@@ -84,9 +84,9 @@ namespace ConsoleApp3
             int priority,
             int hoursOpen,
             int resolutionTarget,
-            string SourceSystem,
-            string TargetSystem,
-            string MessageType)
+            string sourceSystem,
+            string targetSystem,
+            string messageType)
             : base(
                 incidentNumber,
                 description,
@@ -94,7 +94,9 @@ namespace ConsoleApp3
                 hoursOpen,
                 resolutionTarget)
         {
-            /*ApplicationName = applicationName;*/
+            SourceSystem = sourceSystem;
+            TargetSystem = targetSystem;
+            MessageType = messageType;
         }
 
 

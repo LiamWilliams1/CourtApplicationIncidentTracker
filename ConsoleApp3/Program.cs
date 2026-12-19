@@ -235,10 +235,10 @@ while (true)
         Console.WriteLine("What is the incident number to Update the Hours for?");
         string? incidentToAdjust = Console.ReadLine()?.Trim().ToUpperInvariant();
         Incident? foundIncident = manager.FindIncident(incidentToAdjust);
-        Console.WriteLine($"Current hours: {foundIncident.HoursOpen}");
-        Console.WriteLine("how many hours would you like to add?");
         if (foundIncident != null)
         {
+            Console.WriteLine($"Current hours: {foundIncident.HoursOpen}");
+            Console.WriteLine("how many hours would you like to add?");
             Console.WriteLine("Enter new hours: ");
             string? newHours = Console.ReadLine();
             int validNewHours = GetValidNumber(newHours);

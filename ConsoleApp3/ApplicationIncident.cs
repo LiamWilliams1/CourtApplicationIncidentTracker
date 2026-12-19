@@ -18,9 +18,7 @@
                 priority,
                 hoursOpen,
                 resolutionTarget)
-        { 
-            ApplicationName = applicationName;
-            ApplicationVersion = applicationVersion;
+        {
             if (string.IsNullOrWhiteSpace(applicationName))
             {
                 throw new ArgumentException(
@@ -28,7 +26,9 @@
                     nameof(applicationName)
                 );
             }
+
             ApplicationName = applicationName.Trim();
+            ApplicationVersion = applicationVersion;
         }
 
         private string _applicationVersion = "";
